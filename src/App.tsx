@@ -41,15 +41,10 @@ const services = [
 ];
 
 const serviceTowns = [
-  { name:"Mossel Bay", time:"22 min", lat: 71, lon: 18, quote:"Fixed our geyser burst at midnight. Legends." },
-  { name:"Hartenbos", time:"26 min", lat: 66, lon: 23, quote:"So neat you’d never know they were here." },
-  { name:"George", time:"18 min", lat: 60, lon: 29, quote:"Full house re-pipe. Flawless." },
-  { name:"Wilderness", time:"24 min", lat: 55, lon: 37, quote:"Saved our beach house before the storm." },
-  { name:"Sedgefield", time:"29 min", lat: 50, lon: 45, quote:"Salt air specialists, finally." },
   { name:"Knysna", time:"21 min", lat: 44, lon: 54, quote:"Lagoon home reno – artistry." },
   { name:"Plettenberg Bay", time:"31 min", lat: 38, lon: 67, quote:"Best emergency response on the Route!" },
-  { name:"Nature's Valley", time:"42 min", lat: 33, lon: 76, quote:"Forest pipe roots cleared permanently." },
-  { name:"Storms River", time:"47 min", lat: 28, lon: 86, quote:"Worth every km. True pros." },
+  { name:"Wilderness", time:"24 min", lat: 55, lon: 37, quote:"Saved our beach house before the storm." },
+  { name:"Sedgefield", time:"29 min", lat: 50, lon: 45, quote:"Salt air specialists, finally." },
 ];
 
 const testimonials = [
@@ -84,7 +79,7 @@ export default function App() {
 
   const [activeService, setActiveService] = useState<string | null>(null);
   const [beforeAfter, setBeforeAfter] = useState(55);
-  const [mapActive, setMapActive] = useState(serviceTowns[5]);
+  const [mapActive, setMapActive] = useState(serviceTowns[0]);
   const [mobileMenu, setMobileMenu] = useState(false);
 
   // CoverFlow carousel
@@ -162,7 +157,7 @@ export default function App() {
         <div className="mx-auto max-w-[1250px] px-4 sm:px-7 pt-4">
           <div className="glass rounded-2xl px-4 sm:px-6 py-[13px] flex items-center justify-between shadow-[0_12px_60px_rgba(0,0,0,0.38)]">
             <div className="flex items-center gap-3">
-              <img src="/plumbers-logo.png" alt="Punctual Plumbers" className="h-[38px] w-auto" />
+              <img src="/plumbers-logo.png" alt="Punctual Plumbers" className="h-[56px] w-auto" />
               
               <div className="hidden lg:block ml-5 pl-5 border-l border-white/10 text-[11px] text-white/56 leading-snug">
                 Mossel Bay → Storms River<br/>Since 2009 • PIRB 3419
@@ -230,13 +225,13 @@ export default function App() {
           <div className="mt-6 sm:mt-8 max-w-[980px]">
             <h1 className="display text-[44px] sm:text-[64px] lg:text-[84px] leading-[0.89] font-[800] tracking-[-0.022em] text-white"
                 style={{ textShadow:"0 18px 55px rgba(0,0,0,.52)"}}>
-              Precision Plumbing.<br/>
+              Punctual Plumbers.<br/>
               <span style={{
                 background: `linear-gradient(98deg, #bdf7ff 0%, ${colors.aqua} 38%, #4ff0b2 100%)`,
                 WebkitBackgroundClip:"text",
                 backgroundClip:"text",
                 color:"transparent"
-              }}>Pure Water.</span><br/>
+              }}>Being Punctual is our business.</span><br/>
               Trusted Since 2009.
             </h1>
           </div>
@@ -340,70 +335,13 @@ export default function App() {
         </div>
       </section>
 
-      {/* Scene 1 – Garden Route deserves better */}
-      <section id="services" className="relative py-20 sm:py-28 overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.12]"
-             style={{ backgroundImage:`url(${gardenImages.heads})`, backgroundSize:"cover", backgroundPosition:"center", backgroundAttachment:"fixed" }} />
-        <div className="absolute inset-0"
-             style={{ background:`linear-gradient(180deg, ${colors.charcoal} 0%, rgba(26,26,46,0.92) 16%, rgba(11,32,52,0.58) 50%, rgba(26,26,46,0.97) 100%)`}}/>
-        <div className="relative mx-auto max-w-[1250px] px-5 sm:px-7">
-          <motion.div
-            initial={{ opacity:0, y:32 }}
-            whileInView={{ opacity:1, y:0 }}
-            viewport={{ once:true, margin:"-120px" }}
-            transition={{ duration:0.78 }}
-            className="max-w-[900px]"
-          >
 
-            <h2 className="display mt-4 text-[34px] sm:text-[52px] lg:text-[60px] leading-[0.97] font-[800]">
-              The Garden Route deserves<br/>plumbing as beautiful as the place.
-            </h2>
-            <p className="mt-5 text-[18px] leading-relaxed text-white/73 max-w-[730px]" style={{ fontFamily:"'Playfair Display', serif", fontStyle:"italic" }}>
-              “From Knysna's lagoon to Wilderness's rivers — your water systems deserve the same care as the paradise you live in.”
-            </p>
-          </motion.div>
 
-          <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-[14px] sm:gap-[20px]">
-            {[
-              { v:2500, s:"+", label:"Homes serviced", sub:"Route corridor" },
-              { v:15, s:"+", label:"Years experience", sub:"Coastal certified" },
-              { v:24, s:"/7", label:"Emergency response", sub:"Live GPS" },
-              { v:100, s:"%", label:"Garden Route local", sub:"Born here. Serve here." },
-            ].map((c,i)=>(
-              <motion.div
-                key={c.label}
-                initial={{ opacity:0, y:24 }}
-                whileInView={{ opacity:1, y:0 }}
-                viewport={{ once:true }}
-                transition={{ delay:i*0.07, duration:0.6 }}
-                className="rounded-[22px] px-5 py-6 sm:py-8"
-                style={{
-                  background:"linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.018))",
-                  border:"1px solid rgba(255,255,255,0.085)",
-                  boxShadow:"inset 0 1px 0 rgba(255,255,255,0.06)"
-                }}
-              >
-                <div className="display text-[34px] sm:text-[46px] font-[800]" style={{ color: colors.aqua }}>
-                  <AnimatedNumber value={c.v} suffix={c.s} />
-                </div>
-                <div className="mt-1 text-[14px] font-[700] text-white">{c.label}</div>
-                <div className="text-[12px] text-white/50">{c.sub}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Scene 2 – Services */}
+{/* Scene 2 – Services */}
       <section className="relative py-14 sm:py-20" style={{ background:`linear-gradient(180deg, ${colors.charcoal} 0%, ${colors.charcoal2} 100%)` }}>
         <div className="mx-auto max-w-[1250px] px-5 sm:px-7">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-6">
-            <div>
+          <div>
             <h2 className="display text-[34px] sm:text-[48px] font-[800] mt-3">What we can do for you.</h2>
-            </div>
-            <div className="text-[14.7px] text-white/65 max-w-[520px]">
-              Coastal-grade materials, copper artistry, and thermal diagnostics. Every job photographed, COC’d and guaranteed.
-            </div>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-[14px] sm:gap-[20px]">
@@ -674,14 +612,14 @@ export default function App() {
           {/* seasonal blog strip */}
           <div className="mt-[18px] grid md:grid-cols-3 gap-[16px]">
             {[
-              { tag:"WINTER", title:"Knysna pipe freeze protection – 7 low-cost checks", read:"4 min" },
-              { tag:"SUMMER", title:"Load-shedding geyser timers that actually save", read:"5 min" },
-              { tag:"COASTAL", title:"Why Plett homes need copper – not PVC – within 800m of sea", read:"6 min" },
+              { tag:"WINTER", title:"Knysna pipe freeze protection – 7 low-cost checks" },
+              { tag:"SUMMER", title:"Load-shedding geyser timers that actually save" },
+              { tag:"COASTAL", title:"Why Plett homes need copper – not PVC – within 800m of sea" },
             ].map(post=>(
               <div key={post.title} className="rounded-[20px] border border-white/[0.095] bg-[#131f35] p-5">
                 <div className="text-[10.5px] tracking-widest font-[800]" style={{ color: colors.aqua }}>{post.tag}</div>
                 <div className="mt-2 font-[680] text-[15.4px] text-white leading-snug">{post.title}</div>
-                <div className="mt-3 text-[12px] text-white/52">{post.read} • Garden Route seasonal tips</div>
+                <div className="mt-3 text-[12px] text-white/52">Garden Route seasonal tips</div>
               </div>
             ))}
           </div>
