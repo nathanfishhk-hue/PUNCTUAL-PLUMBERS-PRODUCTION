@@ -221,8 +221,8 @@ export default function App() {
         </motion.div>
 
         {/* Floating coastal text */}
-        <motion.div style={{ opacity: heroOpacity }} className="relative z-10 h-full mx-auto max-w-[1250px] px-5 sm:px-7 flex flex-col justify-center pt-[88px]">
-          <div className="mt-6 sm:mt-8 max-w-[980px]">
+        <motion.div style={{ opacity: heroOpacity }} className="relative z-10 h-full mx-auto max-w-[1250px] px-5 sm:px-7 flex flex-col justify-center pt-[130px]">
+          <div className="mt-10 sm:mt-14 max-w-[980px]">
             <h1 className="display text-[44px] sm:text-[64px] lg:text-[84px] leading-[0.89] font-[800] tracking-[-0.022em] text-white"
                 style={{ textShadow:"0 18px 55px rgba(0,0,0,.52)"}}>
               Punctual Plumbers.<br/>
@@ -236,7 +236,7 @@ export default function App() {
             </h1>
           </div>
 
-          <div className="mt-7 grid lg:grid-cols-[minmax(0,1fr)_430px] gap-8 items-end">
+          <div className="mt-1 grid lg:grid-cols-[minmax(0,1fr)_430px] gap-8 items-center">
             <div>
               <p className="text-[17px] sm:text-[19px] leading-relaxed text-white/80 max-w-[600px]">
                 The Garden Route’s coastal-certified plumbers. From Mossel Bay to Storms River — copper craftsmanship built for salt air, forest roots & lagoon living.
@@ -247,16 +247,6 @@ export default function App() {
                 <span className="px-3 py-[7px] rounded-full border border-white/14 bg-white/[0.045]">Coastal Grade Copper</span>
               </div>
               <div className="mt-7 flex flex-col sm:flex-row gap-3">
-                <a href="#quote"
-                   className="group relative px-[26px] py-[15px] rounded-[16px] font-[750] text-[15px] text-[#04212f] overflow-hidden shadow-[0_12px_40px_rgba(0,210,255,0.28)]"
-                   style={{ background: `linear-gradient(135deg, ${colors.aqua}, #7fefff)` }}
-                >
-                  <span className="relative z-10 flex items-center gap-2">
-                    💧 Get a Free Quote
-                    <span className="transition-transform group-hover:translate-x-1">→</span>
-                  </span>
-                  <span className="absolute -right-10 -top-10 h-24 w-24 rounded-full blur-[34px] bg-white/30 group-hover:scale-110 transition" />
-                </a>
                 <a href="https://wa.me/27832379132?text=Hi%20Punctual%20Plumbers%20-%20Emergency%20at%20" target="_blank" rel="noreferrer"
                    className="px-[22px] py-[15px] rounded-[16px] glass text-[14.5px] font-[650] text-white">
                   📱 WhatsApp 24/7
@@ -269,9 +259,9 @@ export default function App() {
 
             {/* liquid-glass panel */}
             <motion.div
-              initial={{ opacity:0, y:30, scale:0.985 }}
+              initial={{ opacity:0, y:-10, scale:0.985 }}
               animate={{ opacity:1, y:0, scale:1 }}
-              transition={{ delay:0.55, duration:0.9, ease:[0.22,1,0.36,1] }}
+              transition={{ delay:0.3, duration:0.7, ease:[0.22,1,0.36,1] }}
               className="relative rounded-[26px] overflow-hidden"
               style={{
                 background:"linear-gradient(180deg, rgba(13,27,44,0.78), rgba(9,19,32,0.87))",
@@ -320,7 +310,7 @@ export default function App() {
       </section>
 
       {/* Trust ribbon */}
-      <section className="relative z-20 mt-8 pb-6">
+      <section className="relative z-20 mt-48 pb-12">
         <div className="mx-auto max-w-[1250px] px-5 sm:px-7">
           <div className="rounded-[20px] px-4 sm:px-7 py-[16px] flex flex-wrap items-center justify-center sm:justify-between gap-4 text-[12.3px] sm:text-[13px]"
             style={{ background:"#101629", border:"1px solid rgba(255,255,255,0.073)", boxShadow:"0 20px 60px rgba(0,0,0,0.42)" }}>
@@ -626,49 +616,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* CTA / quote */}
-      <section id="quote" className="py-[78px]" style={{ background:`linear-gradient(135deg, ${colors.ocean} 0%, #0a2f4f 46%, #0a3b4c 100%)` }}>
-        <div className="mx-auto max-w-[1100px] px-5 sm:px-7">
-          <div className="grid lg:grid-cols-[1.06fr_.94fr] gap-10 items-center">
-            <div>
-              <div className="text-[11.5px] tracking-[0.22em] text-[#b9faff] font-[700]">READY?</div>
-              <h3 className="display text-[34px] sm:text-[46px] font-[800] mt-3 text-white leading-[0.96]">Flow with confidence.<br/>Your water. Our craft.</h3>
-<p className="mt-4 text-[15.8px] text-white/78 max-w-[530px]">
-                 Free route assessment today. Fixed quotes, coastal copper, PIRB stamped.
-</p>
-             </div>
-            <div className="rounded-[24px] bg-white text-[#1b2d3d] p-[20px] sm:p-[26px] shadow-[0_28px_80px_rgba(0,0,0,0.32)]">
-              <div className="text-[13.3px] font-[750]" style={{ color: colors.ocean }}>Free Garden Route assessment</div>
-              <form className="mt-4 grid gap-[12px]" onSubmit={e=>{e.preventDefault(); alert("Thank you!")}}>
-                <div className="grid sm:grid-cols-2 gap-[12px]">
-                  <input required placeholder="Name" className="w-full rounded-[12px] border border-[#c9d8e4] px-[13px] py-[12px] text-[14px] bg-white outline-none focus:border-[#00bde6]"/>
-                  <input required placeholder="WhatsApp / Phone" className="w-full rounded-[12px] border border-[#c9d8e4] px-[13px] py-[12px] text-[14px] bg-white outline-none focus:border-[#00bde6]"/>
-                </div>
-                <div className="grid sm:grid-cols-2 gap-[12px]">
-                  <select className="w-full rounded-[12px] border border-[#c9d8e4] px-[13px] py-[12px] text-[14px] bg-white">
-                    {serviceTowns.map(t=> <option key={t.name}>{t.name}</option>)}
-                  </select>
-                  <select className="w-full rounded-[12px] border border-[#c9d8e4] px-[13px] py-[12px] text-[14px] bg-white">
-                    <option>Emergency</option>
-                    <option>Quote / Renovation</option>
-                    <option>Geyser / Hot Water</option>
-<option>Leak detection</option>
-                   </select>
-                </div>
-                <textarea placeholder="Describe issue – photos welcome via WhatsApp after submit" rows={3}
-                  className="w-full rounded-[12px] border border-[#c9d8e4] px-[13px] py-[12px] text-[14px] bg-white outline-none focus:border-[#00bde6]"/>
-                <button className="w-full py-[13px] rounded-[14px] font-[750] text-[15px] text-[#042535]"
-                  style={{ background:`linear-gradient(120deg, ${colors.aqua}, #82faff)`}}>
-                  Send
-                </button>
-                
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
+{/* Footer */}
       <footer className="py-14 border-t border-white/[0.078]" style={{ background:"#111428" }}>
         <div className="mx-auto max-w-[1250px] px-5 sm:px-7 grid md:grid-cols-4 gap-10 text-[13.6px] text-white/68">
           <div>
